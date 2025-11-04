@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recuperar contraseña</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="card">
+    <h1>Recuperar contraseña</h1>
+
+    <form id="forgot-form">
+      <label for="email">Correo electrónico</label>
+      <input id="email" type="email" required placeholder="tuemail@ejemplo.com" />
+      <button type="submit">Enviar enlace de recuperación</button>
+    </form>
+
+    <p><a href="index.html">← Volver al login</a></p>
+
+    <div id="msg" class="msg" style="display:none"></div>
+  </main>
+
+  <script type="module" src="js/forgot.js"></script>
+</body>
+</html>

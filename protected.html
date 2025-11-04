@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiMúsica - Reproductor</title>
+
+  <!-- Fuentes y librerías -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/spotify.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <div class="logo">MiMúsica</div>
+      <div class="menu">
+        <div class="menu-item active" onclick="showSection('inicio')"><i data-lucide='home'></i>Inicio</div>
+        <div class="menu-item" onclick="showSection('buscar')"><i data-lucide='search'></i>Buscar</div>
+        <div class="menu-item" onclick="showSection('biblioteca')"><i data-lucide='library'></i>Tu biblioteca</div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <div class="menu-item" onclick="createPlaylist()"><i data-lucide='plus-square'></i>Crear Playlist</div>
+      <div class="menu-item" onclick="likeSong()"><i data-lucide='heart'></i>Canciones que te gustan</div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="header">
+      <div class="user-profile" id="userProfile">
+        <i data-lucide="user"></i>
+        <span id="userName">Usuario</span>
+      </div>
+
+      <div class="dropdown" id="userMenu">
+        <button id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Secciones -->
+    <div class="content" id="inicio">
+      <h2>Escucha tu música favorita 🎧</h2>
+      <div class="playlist">
+        <div class="song-card" onclick="playSong('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3','Sunset Vibes')">
+          <img src="https://i.scdn.co/image/ab67616d0000b273e1f2d3b173dbb8aef9f8fce8" alt="cover">
+          <p>Sunset Vibes</p>
+        </div>
+        <div class="song-card" onclick="playSong('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3','Night Waves')">
+          <img src="https://i.scdn.co/image/ab67616d0000b273d7ffcd29021d8a038ed0e6a2" alt="cover">
+          <p>Night Waves</p>
+        </div>
+        <div class="song-card" onclick="playSong('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3','Ocean Dreams')">
+          <img src="https://i.scdn.co/image/ab67616d0000b273c7d0f83d4d89c9b53a8d1e89" alt="cover">
+          <p>Ocean Dreams</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content hidden" id="buscar">
+      <h2>Buscar música 🔍</h2>
+      <input type="text" id="searchInput" placeholder="Escribe el nombre de una canción...">
+      <button onclick="searchMusic()">Buscar</button>
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="content hidden" id="biblioteca">
+      <h2>Tu biblioteca 📚</h2>
+      
+      <h3>Sube tu canción</h3>
+      <input type="file" id="songFile" accept="audio/*">
+      <button onclick="uploadSong()">Subir canción</button>
+      
+      <h3>Canciones disponibles</h3>
+      <div id="mySongs"></div>
+    </div>
+
+    <!-- Player bar -->
+    <div class="player-bar">
+      <div class="song-info">
+        <p id="songTitle">Selecciona una canción</p>
+      </div>
+      <div class="controls">
+        <i data-lucide="skip-back" id="prevBtn"></i>
+        <i data-lucide="play" id="playBtn"></i>
+        <i data-lucide="skip-forward" id="nextBtn"></i>
+      </div>
+      <audio id="audioPlayer"></audio>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const supabaseUrl = "https://sczqbojfzcuxwhsqobls.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjenFib2pmemN1eHdoc3FvYmxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIyMTczMjgsImV4cCI6MjA3Nzc5MzMyOH0.WZizPYabvpf3HIuQf_XttW5IbC8_mUBycJWKI2PaKrs";
+    const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    const audio = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("playBtn");
+    const title = document.getElementById("songTitle");
+
+    let playlist = [];
+    let currentIndex = -1;
+
+    async function checkSession() {
+      const { data, error } = await supabase.auth.getSession();
+      if (error || !data.session) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      const user = data.session.user;
+      const name = user.user_metadata?.name || user.email.split("@")[0];
+      document.getElementById("userName").textContent = name;
+    }
+    checkSession();
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    // Menú usuario
+    const userProfile = document.getElementById("userProfile");
+    const userMenu = document.getElementById("userMenu");
+    userProfile.addEventListener("click", () => {
+      userMenu.classList.toggle("show");
+    });
+
+    // Reproducción
+    function playSong(url, name) {
+      audio.src = url;
+      audio.play();
+      title.textContent = name;
+      playBtn.setAttribute("data-lucide", "pause");
+      lucide.createIcons();
+      playlist = [url];
+      currentIndex = 0;
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio.src === "") return;
+      if (audio.paused) {
+        audio.play();
+        playBtn.setAttribute("data-lucide", "pause");
+      } else {
+        audio.pause();
+        playBtn.setAttribute("data-lucide", "play");
+      }
+      lucide.createIcons();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (playlist.length > 1 && currentIndex > 0) {
+        currentIndex--;
+        audio.src = playlist[currentIndex];
+        audio.play();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (playlist.length > 1 && currentIndex < playlist.length - 1) {
+        currentIndex++;
+        audio.src = playlist[currentIndex];
+        audio.play();
+      }
+    });
+
+    // Secciones
+    function showSection(id) {
+      document.querySelectorAll(".content").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+      event.target.closest(".menu-item").classList.add("active");
+    }
+
+    // Acciones simples
+    function createPlaylist() {
+      alert("🎵 Nueva playlist creada (función demo)");
+    }
+
+    function likeSong() {
+      alert("💚 Canción añadida a tus favoritas");
+    }
+
+    function searchMusic() {
+      const query = document.getElementById("searchInput").value.trim();
+      const results = document.getElementById("searchResults");
+      results.innerHTML = query
+        ? `<p>🔍 Resultados para "<b>${query}</b>" (demo)</p>`
+        : `<p>Escribe algo para buscar...</p>`;
+    }
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (!session) window.location.href = "index.html";
+    });
+
+    // ====================================
+    // FUNCIONES DE SUBIDA Y LISTADO DE CANCIONES
+    // ====================================
+    async function uploadSong() {
+      const fileInput = document.getElementById("songFile");
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Selecciona un archivo primero");
+        return;
+      }
+
+      const { data, error } = await supabase.storage
+        .from("musica")
+        .upload(`canciones/${file.name}`, file, { upsert: true });
+
+      if (error) {
+        alert("Error al subir: " + error.message);
+        return;
+      }
+
+      alert("✅ Canción subida correctamente");
+      fileInput.value = "";
+      loadMySongs();
+    }
+
+    async function loadMySongs() {
+      const { data, error } = await supabase.storage
+        .from("musica")
+        .list("canciones");
+
+      const container = document.getElementById("mySongs");
+      container.innerHTML = "";
+
+      if (error) {
+        container.innerHTML = `<p>Error al cargar canciones: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = "<p>No hay canciones subidas aún.</p>";
+        return;
+      }
+
+      data.forEach(song => {
+        const { publicURL } = supabase.storage.from("musica").getPublicUrl(`canciones/${song.name}`);
+
+        const div = document.createElement("div");
+        div.className = "song-card";
+        div.style.cursor = "pointer";
+        div.innerHTML = `<p>${song.name}</p>`;
+        div.onclick = () => playSong(publicURL, song.name);
+
+        container.appendChild(div);
+      });
+    }
+
+    // Cargar canciones al abrir la página
+    loadMySongs();
+  </script>
+</body>
+</html>

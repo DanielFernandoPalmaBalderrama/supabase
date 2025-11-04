@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Restablecer contraseña</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="card">
+    <h1>Nueva contraseña</h1>
+    <form id="reset-form">
+      <label for="password">Nueva contraseña</label>
+      <input id="password" type="password" required placeholder="********" />
+      <button type="submit">Guardar contraseña</button>
+    </form>
+
+    <div id="msg" class="msg" style="display:none"></div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabaseClient.js';
+
+    const form = document.getElementById('reset-form');
+    const msg = document.getElementById('msg');
+
+    function showMessage(text, success = false) {
+      msg.style.display = 'block';
+      msg.textContent = text;
+      msg.className = success ? 'msg success' : 'msg error';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('password').value.trim();
+
+      const { data, error } = await supabase.auth.updateUser({ password });
+      if (error) {
+        showMessage('Error: ' + error.message);
+      } else {
+        showMessage('✅ Contraseña actualizada. Ahora puedes iniciar sesión.', true);
+        setTimeout(() => window.location.href = 'index.html', 3000);
+      }
+    });
+  </script>
+</body>
+</html>
