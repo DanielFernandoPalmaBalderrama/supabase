@@ -1,5 +1,10 @@
 :root {
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial;
+  --spotify-green: #1DB954;
+  --spotify-dark: #121212;
+  --spotify-gray: #181818;
+  --spotify-light: #b3b3b3;
+  --spotify-white: #ffffff;
 }
 
 body {
@@ -8,97 +13,130 @@ body {
   justify-content: center;
   height: 100vh;
   margin: 0;
-  background: #f4f6f8;
+  background: var(--spotify-dark);
+  color: var(--spotify-white);
 }
 
 .card {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+  background: var(--spotify-gray);
+  padding: 2.2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.6);
   width: 360px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
 }
 
 h1 {
   margin: 0 0 1rem;
-  font-size: 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+p.subtext {
+  color: var(--spotify-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
 }
 
 label {
   display: block;
-  margin-top: .75rem;
+  text-align: left;
+  margin-top: 1rem;
   font-size: .85rem;
+  color: var(--spotify-light);
 }
 
 input {
   width: 100%;
-  padding: .6rem;
+  padding: .7rem;
   margin-top: .3rem;
   border-radius: 8px;
-  border: 1px solid #dbe3ea;
+  border: none;
+  background: #282828;
+  color: var(--spotify-white);
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+input:focus {
+  border: 1px solid var(--spotify-green);
 }
 
 button {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   width: 100%;
-  padding: .7rem;
-  border-radius: 8px;
-  border: 0;
-  background: #0066ff;
-  color: white;
-  font-weight: 600;
+  padding: .8rem;
+  border-radius: 30px;
+  border: none;
+  background: var(--spotify-green);
+  color: var(--spotify-white);
+  font-weight: 700;
   cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
 }
 
 button:hover {
-  background: #0052cc;
+  background: #1ed760;
 }
 
 .divider {
   height: 1px;
-  background: #eef;
-  margin: 1rem 0;
+  background: #333;
+  margin: 1.5rem 0;
 }
 
 .msg {
   margin-top: .6rem;
-  padding: .5rem;
+  padding: .6rem;
   border-radius: 6px;
   font-size: .9rem;
 }
 
 .error {
-  background: #fff1f0;
-  color: #9b1c1c;
-  border: 1px solid #ffd6d6;
+  background: #9b1c1c;
+  color: #fff;
 }
 
 .success {
-  background: #eefbf2;
-  color: #045d2b;
-  border: 1px solid #d1f3db;
+  background: #045d2b;
+  color: #fff;
 }
 
 .link {
-  margin-top: .6rem;
+  margin-top: 1rem;
   text-align: center;
   font-size: .9rem;
+  color: var(--spotify-light);
 }
 
-.box {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 10px;
-  max-width: 720px;
-  margin: 2rem auto;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+.link a {
+  color: var(--spotify-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link a:hover {
+  text-decoration: underline;
 }
 
 #btn-logout {
   padding: .6rem 1rem;
-  border-radius: 8px;
+  border-radius: 20px;
   border: 0;
   background: #e03a3a;
   color: white;
   cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+#btn-logout:hover {
+  background: #ff4d4d;
 }

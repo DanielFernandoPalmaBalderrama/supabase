@@ -1,40 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Registro / Login - Supabase</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Registro / Login | PERTEC</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/spotify.css">
 </head>
+
 <body>
-  <main class="card">
-    <h1>Registro / Login</h1>
-
-    <form id="register-form">
-      <label for="reg-email">Email</label>
-      <input id="reg-email" type="email" required />
-      <label for="reg-pass">Contraseña</label>
-      <input id="reg-pass" type="password" minlength="6" required />
-      <button type="submit">Registrarme</button>
-    </form>
-
-    <div class="divider"></div>
-
-    <form id="login-form">
-      <label for="log-email">Email</label>
-      <input id="log-email" type="email" required />
-      <label for="log-pass">Contraseña</label>
-      <input id="log-pass" type="password" required />
-      <button type="submit">Iniciar sesión</button>
-    </form>
-
-    <div id="message" class="msg" style="display:none"></div>
-
-    <div class="link">
-      <a href="protected.html">Ir a página protegida</a>
+  <div class="container" id="container">
+    <!-- Formulario de Registro -->
+    <div class="form-container sign-up">
+      <form id="register-form">
+        <h1>Crear Cuenta</h1>
+        <div class="social-icons">
+          <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <span>O usa tu correo para registrarte</span>
+        <label for="reg-email">Correo Electrónico</label>
+        <input id="reg-email" type="email" placeholder="Email" required />
+        <label for="reg-pass">Contraseña</label>
+        <input id="reg-pass" type="password" placeholder="Contraseña" minlength="6" required />
+        <button type="submit">Registrarme</button>
+      </form>
     </div>
-  </main>
 
-  <script type="module" src="js/main.js"></script>
+    <!-- Formulario de Login -->
+    <div class="form-container sign-in">
+      <form id="login-form">
+        <h1>Iniciar Sesión</h1>
+        <div class="social-icons">
+          <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <span>O usa tu correo y contraseña</span>
+        <label for="log-email">Correo Electrónico</label>
+        <input id="log-email" type="email" placeholder="Email" required />
+        <label for="log-pass">Contraseña</label>
+        <input id="log-pass" type="password" placeholder="Contraseña" required />
+        <a href="forgot.html">¿Olvidaste tu contraseña?</a>
+        <button type="submit">Iniciar Sesión</button>
+
+        <!-- Enlace a página protegida -->
+        <div class="link">
+          <a href="protected.html">Ir a página protegida</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Panel de transición -->
+    <div class="toggle-container">
+      <div class="toggle">
+        <div class="toggle-panel toggle-left">
+          <h1>¡Bienvenido de nuevo!</h1>
+          <p>Para mantenerte conectado, inicia sesión con tus datos personales</p>
+          <button class="hidden" id="login">Iniciar Sesión</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+          <h1>¡Hola, Amigo!</h1>
+          <p>Únete a la comunidad donde la música nunca se detiene. Regístrate y empieza tu viaje sonoro.</p>
+          <button class="hidden" id="register">Registrarme</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensajes -->
+  <div id="message" class="msg" style="display:none"></div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script type="module" src="js/login.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
